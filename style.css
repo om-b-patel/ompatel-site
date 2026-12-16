@@ -603,7 +603,7 @@ h1:hover .burst,
   text-wrap: pretty;
 }
 .osmo-note {
-  --osmo-blue: #2abbff;
+  --logo-cyan: #29bcff;
   --osmo-inset: clamp(19px, 2vw, 30px);
   position: relative;
   isolation: isolate;
@@ -611,19 +611,26 @@ h1:hover .burst,
   gap: 9px;
   margin-top: clamp(22px, 2vw, 32px);
   padding: var(--osmo-inset) var(--osmo-inset) 0;
-  border: 1px solid #2abbff54;
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: linear-gradient(112deg, white 8%, #eaf7fe);
-  box-shadow: 0 6px 20px #0b72a809, inset 0 0 0 1px #ffffffb3;
+  background:
+    linear-gradient(165deg, #fff 32%, #f9fafb) padding-box,
+    linear-gradient(24deg, #dce1e4 50%, #becdd4 78%, #fff 89%, var(--logo-cyan)) border-box;
+  box-shadow: 0 6px 20px #192f380a, inset 0 0 0 1px #ffffffba;
   overflow: hidden;
 }
 .osmo-note::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse 57% 175px at 106% -23px,
-    var(--osmo-blue), #2abbff4d 46%, transparent 85%);
+  inset: 0 0 auto auto;
+  width: min(56%, 300px);
+  height: 112px;
+  background: radial-gradient(ellipse 105% 154% at 111% -68%,
+    var(--logo-cyan) 48%, #b9e9ff 55%, white 59%, #f7fcff 60%,
+    var(--logo-cyan) 70%, #29bcff55 82%, transparent 97%);
+  mask-image: linear-gradient(105deg, transparent 12%, #0003 46%, black 93%);
+  transform-origin: top right;
   transition: transform 0.55s var(--ease);
 }
 .osmo-site {
@@ -650,8 +657,8 @@ h1:hover .burst,
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 3px 14px;
-  border-top: 1px solid #0b72a826;
+  gap: 3px 10px;
+  border-top: 1px solid #dce3e6;
   margin-block: 8px 9px;
   padding-block: 15px 8px;
   font-size: 16px;
@@ -659,15 +666,9 @@ h1:hover .burst,
   color: #34394a;
 }
 .osmo-text span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font-weight: 650;
-  color: #075f94;
+  color: #0b72a8;
   white-space: nowrap;
-}
-.osmo-text svg {
-  font-size: 20px;
 }
 .osmo-text:is(:hover, :focus-visible) span {
   text-decoration: underline;
@@ -675,7 +676,7 @@ h1:hover .burst,
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .osmo-note:hover::before {
-    transform: scale(1.15);
+    transform: scale(1.08);
   }
   .osmo-site:hover svg {
     transform: translate(2px, -2px);
