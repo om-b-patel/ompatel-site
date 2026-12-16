@@ -1,6 +1,6 @@
 # Om Patel
 
-[Portfolio](https://ompatel0.vercel.app/) · [Osmoti](https://www.osmoti.com/) · [LinkedIn](https://www.linkedin.com/in/ompatel12/)
+[Portfolio](https://ompatel.app/) · [Osmoti](https://www.osmoti.com/) · [LinkedIn](https://www.linkedin.com/in/ompatel12/)
 
 This repository serves my personal site on Vercel. It includes a photo stack, recent updates, project stories, and the Vercel X launch film.
 
