@@ -602,6 +602,65 @@ h1:hover .burst,
   letter-spacing: -0.017em;
   text-wrap: pretty;
 }
+.osmo-note {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 9px;
+  margin-top: clamp(22px, 2vw, 32px);
+  padding: clamp(19px, 2vw, 30px);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(112deg, #fff 10%, #fcfdff 61%, #ecf3ff) padding-box,
+    linear-gradient(115deg, #d2e1fa, #d8d4fe 28%, #e7e5db 52%, #b6e7ff 78%, #f0ccae) border-box;
+  box-shadow: 0 6px 20px #20336308, inset 0 0 0 1px #ffffffb3;
+  overflow: hidden;
+}
+.osmo-note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 64% 210px at 110% -74px,
+      transparent 45%, #fff9 53%, #8acfff80 56%, #7789ff88 60%,
+      #b299ff88 63%, #ffbcb977 67%, #ffe8a34d 70%, transparent 75%),
+    radial-gradient(ellipse 70% 115% at 98% 123%, #92f2ffaf, transparent 54%);
+  mask-image: linear-gradient(110deg, transparent 44%, #0003 67%, black 95%);
+  transition: transform 0.55s var(--ease);
+}
+.osmo-note strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 580;
+}
+.osmo-note svg {
+  font-size: 1em;
+  transition: transform 0.35s var(--ease);
+}
+.osmo-note > span {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.5;
+  color: #34394a;
+  text-wrap: pretty;
+}
+.osmo-note:focus-visible {
+  border-radius: var(--radius);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .osmo-note:hover::before {
+    transform: scale(1.15);
+  }
+  .osmo-note:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
 .text-link {
   margin-top: 26px;
   font-weight: 550;
