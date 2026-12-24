@@ -1778,3 +1778,127 @@ nav a svg {
     max-height: calc(96dvh - 60px);
   }
 }
+
+:root[data-look=swiss] {
+  --small: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  & .wrap {width:min(90%,1360px);max-width:none}
+  & .album { margin:0 }
+  & .pile {width:100%; display:block; overflow:hidden; background:var(--line)}
+  & .pile .print {transform:none; border-radius:0; box-shadow:none; padding:0; background:var(--paper);transition:none}
+  & .exposure {height:100%; aspect-ratio:auto}
+  & .print .caption {position:absolute; left:16px; bottom:12px; color:white; text-shadow:0 1px 6px #0009; font-size:clamp(24px,10cqw,42px)}
+  & .hint {right:14px; bottom:13px; font: 500 13px Geist, sans-serif; gap:5px; padding:6px 11px; border-radius:24px; color:white; background:#111b; z-index:4; flex-direction:row; align-items:center; transform:none;backdrop-filter:blur(10px)}
+  & .hint svg {font-size:16px;transform:none}
+  & .pile .print .caption {z-index:1}
+  & .pile .print::after {content:''; position:absolute;inset:60% 0 0; background:linear-gradient(transparent,#0007);z-index:0}
+  & .primary:active {scale:.98}
+  & .project, & .stories a, & .film-copy, & .intro, & .album, & #about > * {min-width:0}
+  & .wordmark, & .trailer-brand {z-index:1}
+  & .osmo-note {color:#151513}
+  & .osmo-site:hover {color:#0b72a8}
+  & .film-link .watch {color:#171717}
+  & .film-link:hover .watch {background:white;color:#161616}
+  & .member { transform:none }
+  & .film-link:hover .member { transform: translateY(-2%) }
+  & .launch {isolation:isolate}
+  & .meta {flex-wrap:wrap;row-gap:2px}
+  & .techsquare img {transform-origin:89% 21%}
+  & .profiles {flex-wrap:wrap}
+  & .switch button, & .open {flex-shrink:0}
+  & .project-name {overflow-wrap:anywhere}
+  & .location {min-height:32px}
+  & .nav-toggle[aria-expanded=true]{background:var(--line)}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-look=swiss] .pile .print[data-order="0"] img {animation:develop .55s var(--ease) both}
+  @keyframes develop {from{opacity:.55;translate:0 4px}}
+}
+/* Swiss. Large type, sharp edges and Osmoti logo cyan. */
+:root[data-look=swiss] {
+  --paper:#fbfbfa; --ink:#101010; --muted:#4d4d4b; --blue:#0b72a8; --logo-cyan:#29bcff; --line:#171717; --radius:0;
+  & .wrap {width:min(93%,1560px)}
+  & header {padding:20px 0; border-bottom:2px solid var(--ink)}
+  & .monogram {color:var(--blue); font-size:41px}
+  & header .primary, & nav a, & .project-role, & .source, & #updates time, & .end {text-transform:uppercase;letter-spacing:.015em; font:500 14px/1.35 var(--small)}
+  & header .primary {border-radius:0}
+  & .hero {grid-template-columns:55% 45%;align-items:stretch; padding:clamp(26px,2.8vw,52px) 0; gap:0}
+  & .intro {display:flex;flex-direction:column;align-items:start;padding:0}
+  & h1 {position:relative;text-transform:uppercase; font-size:min(15vw,253px);letter-spacing:-.047em;font-weight:730;padding-right:.05em;line-height:.84;margin:0 0 .19em -.04em}
+  & h1 .given, & h1 .surname {display:block}
+  & h1 .burst {color:var(--logo-cyan);position:absolute;top:.065em;right:.071em;width:.68em;margin:0}
+  & .burst i {width:13%}
+  & .role {margin:auto 0 0; font-size:clamp(24px,2.35vw,41px);font-weight:580;letter-spacing:-.056em}
+  & .role a {text-decoration:none;color:var(--blue)}
+  & .statement {font-size:clamp(18px,1.6vw,28px);max-width:24em;text-wrap:balance;letter-spacing:-.036em;margin-top:10px}
+  & .meta {margin:clamp(16px,2.5vw,56px) 0 -6px}
+  & .album {display:flex}
+  & .pile {height:100%;aspect-ratio:auto}
+  & .pile .print img {filter:none}
+  & .pile .techsquare img {transform:scale(1.97);transform-origin:86.5% 19%}
+  & .pile .print .caption {font-family:Kristi;font-size:clamp(34px,9cqw,63px);left:6%;bottom:6%}
+  & .pile .hint {background:var(--logo-cyan);border-radius:0; padding:11px 15px;bottom:0;right:0;gap:10px;color:black;font:550 14px var(--small);text-transform:uppercase}
+  & .pile .hint svg {font-size:20px}
+  & .section-head, & .chapter {border-top:2px solid var(--ink); padding-top:clamp(22px,2.1vw,46px)}
+  & h2, & .project-name, & .headline {font-weight:625;line-height:1.02;letter-spacing:-.063em}
+  & h2 {font-size:clamp(35px,4.9vw,86px)}
+  & #updates time {color:var(--ink);font-size:15px}
+  & .switch {border-radius:0;background:transparent;border:1px solid var(--ink);padding:0;gap:0}
+  & .switch button {width:42px;height:42px;border-radius:0}
+  & .open, & .article-image, & .nav-toggle, & .detail-photo, & .detail, & dialog, & .primary, & .watch, & nav {border-radius:0}
+  & .projects {gap:18px}
+  & .project {row-gap:18px}
+  & .project-name {font-size:clamp(28px,3.45vw,56px)}
+  & .project-role {margin-top:7px}
+  & .projects[data-layout=list] .project .info {grid-template-columns:1fr}
+  & .film-link {padding:4%; background:#151515}
+  & .film-link .bridge {object-position:center}
+  & .film-link::before {background:linear-gradient(90deg,#101010dc, #10101033 90%)}
+  & .film-title {font-size:5.95cqw;max-width:8em;line-height:.99;letter-spacing:-.064em;font-weight:620}
+  & .cohort {margin-top:15px}
+  & .member {width:44%}
+  & .film-link .watch {background:var(--logo-cyan);color:#111; font-weight:630}
+  & .watch span {border-color:#1212128c}
+  & .article-image img {aspect-ratio:1.55}
+  & .headline {font-size:clamp(24px,3.15vw,54px)}
+  & .source {color:var(--blue)}
+  & .stories svg {align-self:start}
+  & #contact h2 {font-size:min(16vw,265px); font-weight:700; text-transform:uppercase; letter-spacing:-.061em}
+  & #contact .burst {color:var(--logo-cyan);margin-left:.18em}
+  & .detail-head h2 {font-size:clamp(25px,3.5vw,43px)}
+  & .player-head h2 {font-size:clamp(17px,2vw,25px)}
+  @media(min-width:701px) and (max-width:980px){
+    & .role {font-size:2.85vw}
+    & .statement {max-width:90%;font-size:17px}
+    & .meta a {width:36px}
+    & .project-role {font-size:12px}
+  }
+  @media(max-width:700px){
+    & .wrap {width:90%}
+    & header {padding:13px 0}
+    & .monogram {font-size:33px}
+    & header .primary, & #updates time, & .project-role, & .source {font-size:12px}
+    & .hero {grid-template-columns:1fr;gap:0;padding:22px 0 24px}
+    & .intro {display:contents}
+    & h1 {font-size:17.65vw;line-height:1;margin:0 0 .085em -.05em}
+    & h1 .given, & h1 .surname {display:inline}
+    & h1 .burst {top:.13em;right:.045em;width:.39em}
+    & .album {grid-area:2/1;aspect-ratio:1.11}
+    & .pile .techsquare img {object-position:50% 10%}
+    & .pile .hint {font-size:12px;padding:9px 12px}
+    & .role {margin-top:20px;font-size:clamp(18px,5.6vw,32px)}
+    & .statement {margin-top:6px;font-size:clamp(17px,4.6vw,24px);max-width:21em}
+    & .meta {margin-top:11px}
+    & .section-head {margin-bottom:17px;padding-top:17px}
+    & h2 {font-size:7.9vw}
+    & .switch button {width:35px;height:35px}
+    & .film-link {align-items:start;padding:6.5%;gap:26px}
+    & .member {width:76%;align-self:end}
+    & .film-title {font-size:10cqw}
+    & .film-copy {align-items:start;text-align:left}
+    & .film-link::before {background:linear-gradient(0deg,#111e,#1113)}
+    & .projects {gap:29px}
+    & .projects[data-layout=list] .project-name {font-size:clamp(16px,4.8vw,24px)}
+    & .stories svg {align-self:center}
+  }
+  @media(max-width:600px){ & nav a {font-size:16px} }
+}
