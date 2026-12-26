@@ -1908,7 +1908,7 @@ nav a svg {
   --edge:max(4.65vw,(100vw - 1550px)/2); --space:clamp(78px,9vw,164px);
   --display:clamp(54px,6vw,106px);
   & .wrap {width:auto;max-width:none}
-  & main>section:not(.reel),& .greeting,& footer {margin-inline:var(--edge)}
+  & main>section,& .greeting,& footer {margin-inline:var(--edge)}
   & header {
     position:absolute; z-index:5; top:clamp(12px,1.5vw,28px); inset-inline:var(--edge);
     color:white;display:flex;align-items:center;gap:24px;border:0;padding:0;
@@ -1922,30 +1922,20 @@ nav a svg {
   & nav a {display:flex;align-items:center;justify-content:space-between;text-transform:none;letter-spacing:-.05em;font:530 24px/1.2 Geist,sans-serif;padding:14px 0}
   & nav a+a {border-top:1px solid var(--line)}
   & nav svg {display:block;font-size:19px}
-  & .reel {position:relative;isolation:isolate;background:#132532;color:white;overflow:hidden;height:clamp(400px,min(52vw,100svh - clamp(130px,12vw,210px)),920px);touch-action:pan-y pinch-zoom}
-  & .frame {margin:0;position:absolute;inset:0;opacity:0;transition:opacity .65s ease}
-  & .frame[aria-hidden=false] {opacity:1;z-index:1}
-  & .frame img,& .frame video {width:100%;height:100%;display:block;object-fit:cover}
-  & .frame-graduation img {object-position:50% 32%}
-  & .frame-rooftop img {object-position:50% 30%}
-  & .frame::after {
+  & .graduation {position:relative;margin:0;isolation:isolate;background:#132532;color:white;overflow:hidden;height:clamp(400px,min(52vw,100svh - clamp(130px,12vw,210px)),920px)}
+  & .graduation img {width:100%;height:100%;display:block;object-fit:cover;object-position:50% 32%}
+  & .graduation::after {
     content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,#050a0faa 0%,#050a0f00 28%,#050a0f00 69%,#03090eb8);
   }
-  & .frame figcaption,& .deck {position:absolute;bottom:clamp(16px,1.6vw,36px);height:44px;display:flex;align-items:center;z-index:2;font-size:15px;letter-spacing:-.02em;font-weight:480;text-shadow:0 1px 6px #0007}
-  & .frame figcaption {left:var(--edge)}
-  & .deck {right:calc(var(--edge) - 10px);font-variant-numeric:tabular-nums}
-  & .deck button {width:44px;height:44px;display:grid;place-items:center;font-size:23px;transition:color .2s}
-  & .deck .motion {font-size:17px;margin-right:16px}
-  & .motion[aria-label^=Pause] svg:last-child,& .motion[aria-label^=Play] svg:first-child {display:none}
-  & .deck button:hover,& header>a:hover,& .nav-toggle:hover {color:var(--logo-cyan)}
+  & .graduation figcaption {position:absolute;left:var(--edge);bottom:clamp(16px,1.6vw,36px);height:44px;display:flex;align-items:center;z-index:2;font-size:15px;letter-spacing:-.02em;font-weight:480;text-shadow:0 1px 6px #0007}
+  & header>a:hover,& .nav-toggle:hover {color:var(--logo-cyan)}
   & .greeting {display:flex;align-items:center;gap:4vw;min-height:clamp(130px,12vw,210px);padding:28px 0}
   & h1 {font-size:clamp(55px,6.35vw,110px);line-height:1;font-weight:610;letter-spacing:-.067em;word-spacing:.032em;margin:0 0 0 -.045em;text-transform:none;padding:0}
   & h1 span {color:var(--logo-cyan);margin-left:.04em}
   & .cohorts {font-size:.89em;margin-top:4px}
   & .cohorts a:hover {text-decoration:underline;text-underline-offset:3px}
   & #updates {margin-inline:var(--edge)}
-  & .frame-bridge video {object-position:50% 17%}
   & .identity {font-size:clamp(16px,1.46vw,25px);letter-spacing:-.04em;line-height:1.32;color:var(--muted)}
   & .role {font:inherit;letter-spacing:inherit;line-height:inherit;margin:0;color:var(--ink);font-weight:520}
   & .role a,& .intro-copy a {color:inherit;text-decoration:underline;text-underline-offset:.14em;text-decoration-color:#a0a0a0;text-decoration-thickness:1px}
@@ -1954,14 +1944,11 @@ nav a svg {
   & .meta a {width:clamp(36px,3.3vw,50px)}
   & .meta a svg:first-child {font-size:clamp(20px,1.7vw,28px)}
   & #profile {display:grid;grid-template-columns:41% 49%;justify-content:space-between;margin-top:clamp(58px,6.5vw,116px);align-items:center;row-gap:clamp(42px,5vw,82px)}
-  & .portrait {position:relative;width:100%;aspect-ratio:7/10}
-  & .album {position:absolute;inset:0;height:100%}
-  & .pile .hint {background:transparent;color:white;text-transform:none;font:510 15px Geist,sans-serif;bottom:12px;right:10px;letter-spacing:-.03em}
-  & .pile .print .caption {font-size:clamp(36px,10cqw,65px);bottom:5%}
-  & .pile .print::after {background:linear-gradient(transparent,#000a)}
+  & .portrait {position:relative;width:100%;aspect-ratio:7/10;overflow:hidden;margin:0;container-type:inline-size}
+  & .portrait::after {content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#000a)}
+  & .portrait figcaption {position:absolute;left:6%;bottom:5%;color:white;text-shadow:0 1px 6px #0009;z-index:1;font:400 clamp(36px,10cqw,65px)/.92 Kristi,cursive;letter-spacing:-.05em;transform:rotate(-6deg) translateY(-3%)}
   /* The primary face sits at 67.5% x 21.5% of the two-person source. */
-  & .pile .techsquare .exposure {position:relative}
-  & .pile .techsquare img {
+  & .portrait img {
     position:absolute; width:220%; max-width:none; height:auto;
     left:50%; top:42cqw; transform:translate(-67.5%,-21.5%);
   }
@@ -2012,16 +1999,12 @@ nav a svg {
   }
   @media(max-width:760px){
     --edge:5vw;--display:clamp(42px,9vw,60px);
-    & .reel {height:clamp(310px,min(127vw,61svh),650px)}
+    & .graduation {height:clamp(310px,min(127vw,61svh),650px)}
     & header {gap:12px;top:8px}
     & .signature {font-size:34px}
     & .nav-toggle {font-size:15px}
-    & .frame-graduation img {object-position:50% 39%}
-    & .frame-rooftop img {object-position:50% 46%}
-    & .frame figcaption,& .deck {bottom:9px;font-size:13px}
-    & .deck .motion {margin-right:0;font-size:15px}
-    & .deck button {width:36px;font-size:19px}
-    & .frame figcaption {max-width:calc(90vw - 155px);line-height:1.2;text-wrap:balance}
+    & .graduation img {object-position:50% 39%}
+    & .graduation figcaption {bottom:9px;font-size:13px}
     & .greeting {display:grid;grid-template-columns:1fr;gap:10px;padding:24px 0 0}
     & h1 {font-size:clamp(44px,12.5vw,77px)}
     & .identity {font-size:clamp(16px,4.3vw,22px)}
@@ -2030,7 +2013,6 @@ nav a svg {
     & .meta a svg:first-child {font-size:23px}
     & #profile {display:flex;flex-direction:column;gap:26px;margin-top:54px}
     & .portrait {aspect-ratio:3/4}
-    & .album {aspect-ratio:auto}
     & .result-story,& .milestones {margin-top:10px}
     & #overview-title {font-size:clamp(38px,9.2vw,64px);text-wrap:pretty}
     & .intro-copy {margin-top:18px}
@@ -2050,11 +2032,6 @@ nav a svg {
     & #contact {padding-top:40px}
   }
   @media(min-width:761px) and (max-aspect-ratio: 4/3) {
-    & .reel {height:min(73svh,86vw)}
+    & .graduation {height:min(73svh,86vw)}
   }
-  @media(prefers-reduced-motion:no-preference){
-    & .frame img {transition:transform 6.8s linear}
-    & .reel[data-playing=true] .frame[aria-hidden=false] img {transform:scale(1.044)}
-  }
-  @media(prefers-reduced-motion:reduce){ & .frame{transition:none} }
 }
