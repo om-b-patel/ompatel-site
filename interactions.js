@@ -125,7 +125,8 @@ const menu = document.getElementById("site-nav");
 const compactNav = matchMedia("(max-width: 600px)");
 function setMenu(expanded) {
   menuButton.setAttribute("aria-expanded", String(expanded));
-  menuButton.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+  if (menuButton.hasAttribute("aria-label"))
+    menuButton.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
 }
 const menuIsOpen = () => menuButton.getAttribute("aria-expanded") === "true";
 menuButton.addEventListener("click", () => setMenu(!menuIsOpen()));
@@ -142,3 +143,55 @@ document.addEventListener("focusin", (e) => {
   if (menuIsOpen() && !menuButton.contains(e.target) && !menu.contains(e.target)) setMenu(false);
 });
 compactNav.addEventListener("change", () => setMenu(false));
+
+(() => {
+  const reel = document.querySelector(".reel");
+  const frames = [...reel.querySelectorAll(".frame")];
+  const toggle = reel.querySelector(".motion");
+  const counter = reel.querySelector(".position");
+  const number = i => String(i).padStart(2, "0");
+  let active = 0, timer, visible = true, auto = !reduced.matches && !navigator.connection?.saveData;
+  function sync() {
+    clearTimeout(timer);
+    const playing = visible && auto && !document.hidden;
+    toggle.setAttribute("aria-label", auto ? "Pause slideshow" : "Play slideshow");
+    reel.dataset.playing = String(playing);
+    frames.forEach((frame, index) => {
+      const video = frame.querySelector("video");
+      frame.setAttribute("aria-hidden", String(index !== active));
+      if (!video) return;
+      if (!playing || index !== active) return video.pause();
+      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+      video.muted = true;
+      video.play().catch(() => {}); // The poster remains visible if autoplay is blocked.
+    });
+    counter.textContent = number(active + 1) + " / " + number(frames.length);
+    if (playing) timer = setTimeout(() => move(1, false), 5400);
+  }
+  function move(step, manual = true) {
+    active = (active + step + frames.length) % frames.length;
+    if (manual) auto = false;
+    sync();
+  }
+  toggle.onclick = () => {auto = !auto;sync()};
+  reel.querySelector(".previous").onclick = () => move(-1);
+  reel.querySelector(".next").onclick = () => move(1);
+  let touch;
+  reel.addEventListener("touchstart", e => {touch = e.touches.length === 1 ? e.touches[0] : null}, {passive:true});
+  reel.addEventListener("touchend", e => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) move(dx<0 ? 1 : -1);
+    touch = null;
+  });
+  document.addEventListener("visibilitychange",sync);
+  reduced.addEventListener("change",()=>{auto = !reduced.matches; sync()});
+  new IntersectionObserver(([entry])=>{visible = entry.isIntersecting; sync()}).observe(reel);
+  sync();
+})();
+document.querySelector(".watch-launch").addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  document.querySelector(".film-link").click();
+});
