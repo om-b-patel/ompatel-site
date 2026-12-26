@@ -86,7 +86,14 @@ function setupFilm(launch) {
   });
 }
 const launch = document.querySelector(".film-link");
-if (launch) setupFilm(launch);
+if (launch) {
+  setupFilm(launch);
+  document.querySelector(".watch-launch")?.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    launch.click();
+  });
+}
 
 const menuButton = document.querySelector(".nav-toggle");
 const menu = document.getElementById("site-nav");
